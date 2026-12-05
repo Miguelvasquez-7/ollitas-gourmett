@@ -1,0 +1,3471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ollitas Gourmett | Restaurante</title>
+
+<link rel="icon" href="logo de ollitas gourmett.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root{
+    --rojo:#e63946;
+    --rojo-dark:#c92835;
+    --naranja:#ff7b50;
+    --verde:#25d366;
+    --verde-dark:#128c7e;
+    --negro:#171717;
+    --blanco:#ffffff;
+    --gris:#f6f6f6;
+    --gris2:#eeeeee;
+    --texto:#222;
+    --muted:#777;
+    --shadow:0 8px 30px rgba(0,0,0,.08);
+    --radius:18px;
+}
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    color:var(--texto);
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    max-width:100%;
+}
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.top-bar{
+    background:var(--negro);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    padding:8px 15px;
+    font-size:13px;
+}
+
+.top-bar a{
+    color:white;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:white;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    min-height:75px;
+    padding:10px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-logo{
+    width:55px;
+    height:55px;
+    border-radius:15px;
+    object-fit:cover;
+    background:#f3f3f3;
+}
+
+.brand-text strong{
+    display:block;
+    font-size:20px;
+    color:var(--rojo);
+}
+
+.brand-text span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.nav-links a{
+    padding:9px 12px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    background:#fff0f1;
+    color:var(--rojo);
+}
+
+.menu-btn{
+    display:none;
+    border:0;
+    background:var(--rojo);
+    color:white;
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    font-size:22px;
+}
+
+.header-cart{
+    position:relative;
+    border:0;
+    background:#fff0f1;
+    color:var(--rojo);
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    font-size:21px;
+}
+
+.cart-count{
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    background:var(--rojo);
+    color:white;
+    min-width:20px;
+    height:20px;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:480px;
+    background:
+        linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25)),
+        url("bistec a lo pobre.jpg.jpg") center/cover;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+    padding:50px 20px;
+    color:white;
+}
+
+.hero-content small{
+    background:var(--rojo);
+    padding:7px 13px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-size:48px;
+    line-height:1.1;
+    max-width:650px;
+    margin:20px 0 15px;
+}
+
+.hero p{
+    max-width:600px;
+    font-size:17px;
+    opacity:.92;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+.btn-primary,
+.btn-secondary{
+    padding:13px 20px;
+    border-radius:12px;
+    border:0;
+    font-weight:700;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--rojo);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--rojo-dark);
+    transform:translateY(-2px);
+}
+
+.btn-secondary{
+    background:white;
+    color:var(--negro);
+}
+
+.btn-secondary:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.section{
+    margin-bottom:55px;
+}
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.section-heading h2{
+    font-size:28px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box{
+    max-width:700px;
+    margin:0 auto 35px;
+    position:relative;
+}
+
+.search-box input{
+    width:100%;
+    padding:17px 50px 17px 20px;
+    border:2px solid var(--gris2);
+    border-radius:15px;
+    outline:none;
+    font-size:15px;
+    transition:.2s;
+}
+
+.search-box input:focus{
+    border-color:var(--rojo);
+}
+
+.search-icon{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:20px;
+}
+
+/* =========================================================
+   CATEGORIES
+========================================================= */
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:5px 0 15px;
+    scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{
+    display:none;
+}
+
+.category-btn{
+    flex:0 0 auto;
+    padding:10px 18px;
+    border-radius:30px;
+    border:1px solid #ddd;
+    background:white;
+    font-weight:600;
+    color:#555;
+    transition:.25s;
+}
+
+.category-btn:hover,
+.category-btn.active{
+    background:var(--rojo);
+    color:white;
+    border-color:var(--rojo);
+}
+
+/* =========================================================
+   PROMOTIONS
+========================================================= */
+
+.promo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.promo{
+    min-height:190px;
+    border-radius:20px;
+    padding:25px;
+    color:white;
+    background:linear-gradient(135deg,var(--rojo),var(--naranja));
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.promo:nth-child(2){
+    background:linear-gradient(135deg,#ff8a00,#ffb300);
+}
+
+.promo:nth-child(3){
+    background:linear-gradient(135deg,#128c7e,#25d366);
+}
+
+.promo h3{
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.promo p{
+    font-size:13px;
+}
+
+.promo .emoji{
+    position:absolute;
+    right:15px;
+    bottom:5px;
+    font-size:70px;
+    opacity:.25;
+}
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.product{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:.3s;
+    border:1px solid #f1f1f1;
+    animation:fadeUp .5s ease;
+}
+
+.product:hover{
+    transform:translateY(-7px);
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.product-image{
+    height:190px;
+    position:relative;
+    overflow:hidden;
+    background:#eee;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.product:hover .product-image img{
+    transform:scale(1.06);
+}
+
+.product-tag{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:var(--rojo);
+    color:white;
+    padding:5px 9px;
+    border-radius:8px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.product-body{
+    padding:15px;
+}
+
+.product-body h3{
+    font-size:15px;
+    min-height:45px;
+}
+
+.product-price{
+    color:var(--rojo);
+    font-size:19px;
+    font-weight:800;
+    margin:8px 0 12px;
+}
+
+.add-product{
+    width:100%;
+    padding:10px;
+    border:0;
+    background:var(--rojo);
+    color:white;
+    border-radius:10px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.add-product:hover{
+    background:var(--rojo-dark);
+}
+
+.no-products{
+    grid-column:1/-1;
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+/* =========================================================
+   COMBOS
+========================================================= */
+
+.combo-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.combo{
+    background:#fff;
+    border:2px dashed #ffb1b7;
+    border-radius:20px;
+    padding:22px;
+    position:relative;
+}
+
+.combo-label{
+    display:inline-block;
+    background:#fff0f1;
+    color:var(--rojo);
+    border-radius:30px;
+    padding:5px 10px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.combo h3{
+    margin:12px 0 5px;
+}
+
+.combo p{
+    color:var(--muted);
+    font-size:13px;
+    min-height:40px;
+}
+
+.combo-price{
+    font-size:23px;
+    color:var(--rojo);
+    font-weight:800;
+    margin:12px 0;
+}
+
+/* =========================================================
+   DELIVERY INFO
+========================================================= */
+
+.delivery-box{
+    background:#f8f8f8;
+    border-radius:20px;
+    padding:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.delivery-box h3{
+    margin-bottom:8px;
+}
+
+.delivery-box p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.zone-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:12px;
+}
+
+.zone{
+    display:flex;
+    justify-content:space-between;
+    background:white;
+    padding:10px 13px;
+    border-radius:10px;
+}
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.testimonial{
+    background:white;
+    padding:22px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+}
+
+.stars{
+    color:#ffb300;
+    margin-bottom:10px;
+}
+
+.testimonial p{
+    color:#555;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.customer{
+    margin-top:15px;
+    font-weight:700;
+}
+
+/* =========================================================
+   SOCIAL
+========================================================= */
+
+.social-section{
+    text-align:center;
+    background:#f8f8f8;
+    padding:40px 20px;
+    border-radius:25px;
+}
+
+.social-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
+
+.social{
+    padding:12px 18px;
+    border-radius:12px;
+    color:white;
+    font-weight:700;
+}
+
+.whatsapp{
+    background:#25d366;
+}
+
+.facebook{
+    background:#1877f2;
+}
+
+.instagram{
+    background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);
+}
+
+.tiktok{
+    background:#111;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    background:#171717;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+footer p{
+    color:#aaa;
+    font-size:13px;
+    margin-top:7px;
+}
+
+/* =========================================================
+   FLOATING WHATSAPP
+========================================================= */
+
+.floating-whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:58px;
+    height:58px;
+    background:var(--verde);
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+    z-index:900;
+    animation:pulse 2s infinite;
+}
+
+/* =========================================================
+   CART OVERLAY
+========================================================= */
+
+.cart-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1500;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.cart-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.cart-panel{
+    position:absolute;
+    right:0;
+    top:0;
+    height:100%;
+    width:440px;
+    max-width:100%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    transform:translateX(100%);
+    transition:.35s;
+}
+
+.cart-overlay.active .cart-panel{
+    transform:translateX(0);
+}
+
+.cart-header{
+    padding:20px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart-header h2{
+    font-size:20px;
+}
+
+.close-cart{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:#f3f3f3;
+    font-size:18px;
+}
+
+.cart-content{
+    flex:1;
+    overflow-y:auto;
+    padding:15px;
+}
+
+.cart-product{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-product img{
+    width:75px;
+    height:65px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.cart-product-info{
+    flex:1;
+}
+
+.cart-product-name{
+    font-weight:700;
+    font-size:13px;
+}
+
+.cart-product-price{
+    color:var(--rojo);
+    font-weight:700;
+    font-size:13px;
+    margin-top:3px;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:7px;
+}
+
+.qty button{
+    width:27px;
+    height:27px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:7px;
+}
+
+.remove{
+    border:0 !important;
+    background:#ffe9e9 !important;
+    color:var(--rojo);
+}
+
+.cart-form{
+    padding:15px;
+    border-top:1px solid #eee;
+    background:#fafafa;
+}
+
+.cart-form h3{
+    font-size:15px;
+    margin-bottom:10px;
+}
+
+.form-group{
+    margin-bottom:9px;
+}
+
+.form-group label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    margin-bottom:4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    outline:none;
+    background:white;
+    font-size:13px;
+}
+
+.delivery-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:10px;
+}
+
+.delivery-option{
+    border:1px solid #ddd;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    font-size:12px;
+    font-weight:600;
+}
+
+.delivery-option.active{
+    border-color:var(--rojo);
+    background:#fff0f1;
+    color:var(--rojo);
+}
+
+.delivery-option input{
+    display:none;
+}
+
+.total-box{
+    background:white;
+    border-radius:12px;
+    padding:12px;
+    margin:10px 0;
+}
+
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin:5px 0;
+}
+
+.total-row.total{
+    border-top:1px solid #eee;
+    padding-top:8px;
+    margin-top:8px;
+    font-size:18px;
+    font-weight:800;
+    color:var(--rojo);
+}
+
+.checkout-btn{
+    width:100%;
+    padding:13px;
+    background:var(--verde);
+    color:white;
+    border:0;
+    border-radius:11px;
+    font-weight:800;
+    font-size:14px;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:50px 20px;
+    color:#888;
+}
+
+.empty-cart div{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    bottom:90px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:#222;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:13px;
+    z-index:3000;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   MODAL CONFIRMATION
+========================================================= */
+
+.confirm-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2500;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    padding:20px;
+}
+
+.confirm-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.confirm-box{
+    background:white;
+    width:450px;
+    max-width:100%;
+    border-radius:20px;
+    padding:25px;
+    transform:scale(.9);
+    transition:.3s;
+}
+
+.confirm-overlay.active .confirm-box{
+    transform:scale(1);
+}
+
+.confirm-box h2{
+    margin-bottom:10px;
+}
+
+.confirm-summary{
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:12px;
+    margin:15px 0;
+    font-size:13px;
+    max-height:250px;
+    overflow:auto;
+}
+
+.confirm-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.confirm-buttons button{
+    flex:1;
+    padding:12px;
+    border:0;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.cancel-btn{
+    background:#eee;
+}
+
+.confirm-send{
+    background:var(--verde);
+    color:white;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+    70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .products-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    .nav-links{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:280px;
+        height:100vh;
+        background:white;
+        flex-direction:column;
+        align-items:stretch;
+        padding:80px 20px 20px;
+        box-shadow:-5px 0 25px rgba(0,0,0,.15);
+        transition:.3s;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .nav-links a{
+        padding:14px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .promo-grid,
+    .combo-grid,
+    .testimonials{
+        grid-template-columns:1fr;
+    }
+
+    .delivery-box{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+}
+
+@media(max-width:520px){
+
+    .top-bar{
+        gap:12px;
+        font-size:11px;
+    }
+
+    .navbar{
+        padding:8px 12px;
+    }
+
+    .brand-logo{
+        width:45px;
+        height:45px;
+    }
+
+    .brand-text strong{
+        font-size:16px;
+    }
+
+    .hero{
+        min-height:450px;
+    }
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .container{
+        padding:35px 14px;
+    }
+
+    .section-heading h2{
+        font-size:23px;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .product-image{
+        height:135px;
+    }
+
+    .product-body{
+        padding:10px;
+    }
+
+    .product-body h3{
+        font-size:12px;
+        min-height:36px;
+    }
+
+    .product-price{
+        font-size:16px;
+    }
+
+    .add-product{
+        padding:9px 5px;
+        font-size:11px;
+    }
+
+    .cart-panel{
+        width:100%;
+    }
+
+    .floating-whatsapp{
+        right:15px;
+        bottom:15px;
+    }
+
+}
+
+
+/* =========================================================
+   PANEL DE ADMINISTRACIÓN
+========================================================= */
+.admin-entry{margin-top:14px;background:transparent;border:1px solid #666;color:#bbb;padding:7px 12px;border-radius:8px;font-size:11px}
+.admin-entry:hover{color:#fff;border-color:#fff}
+.admin-overlay{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
+.admin-overlay.active{display:flex}
+.admin-panel{width:850px;max-width:100%;max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:22px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.admin-head h2{font-size:21px}
+.admin-close{border:0;background:#eee;border-radius:9px;width:38px;height:38px;font-size:20px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.admin-tabs button,.admin-action{border:0;border-radius:9px;padding:10px 13px;background:#f1f1f1;font-weight:700}
+.admin-tabs button.active,.admin-primary{background:var(--rojo);color:#fff}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-form .wide{grid-column:1/-1}
+.admin-form label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.admin-form input,.admin-form select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit;font-size:13px}
+.admin-products{margin-top:18px;display:grid;gap:8px}
+.admin-product-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid #eee;border-radius:10px}
+.admin-product-row small{display:block;color:#777}
+.admin-product-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-product-actions button{border:0;border-radius:7px;padding:7px 9px;font-size:12px}
+.admin-note{font-size:12px;color:#666;line-height:1.6;margin:10px 0}
+.admin-login{max-width:360px;margin:auto}
+.admin-login input{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:12px 0}
+.admin-zone-row{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;margin:10px 0}
+.admin-zone-row input{padding:10px;border:1px solid #ddd;border-radius:8px;width:100%}
+@media(max-width:560px){.admin-panel{padding:16px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-product-row{align-items:flex-start;flex-direction:column}.admin-zone-row{grid-template-columns:1fr 110px}}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     BARRA SUPERIOR
+========================================================= -->
+
+<div class="top-bar">
+    <a href="tel:014629401">☎ 462 9401</a>
+    <a href="https://wa.me/51968709806" target="_blank">💬 968 709 806</a>
+    <span>📍 Ate - Vitarte</span>
+</div>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+<nav class="navbar">
+
+    <a href="#inicio" class="brand">
+
+        <img
+            src="logo de ollitas gourmett.png"
+            class="brand-logo"
+            alt="Ollitas Gourmett"
+        >
+
+        <div class="brand-text">
+            <strong>Ollitas Gourmett</strong>
+            <span>Comida hecha con cariño ❤️</span>
+        </div>
+
+    </a>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="#menu">Menú</a>
+        <a href="#combos">Combos</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;">
+
+        <button
+            class="header-cart"
+            onclick="openCart()"
+            aria-label="Ver carrito"
+        >
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            onclick="toggleMenu()"
+        >
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+
+</header>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <small>🍽️ SABOR CASERO</small>
+
+        <h1>
+            El sabor que te hace sentir como en casa
+        </h1>
+
+        <p>
+            Disfruta nuestros platos preparados al momento,
+            jugos, panes, bebidas calientes y deliciosos combos.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="btn-primary"
+                onclick="scrollToMenu()"
+            >
+                🍴 Ver menú
+            </button>
+
+            <button
+                class="btn-secondary"
+                onclick="openCart()"
+            >
+                🛒 Ver carrito
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<main class="container">
+
+<!-- =========================================================
+     PROMOCIONES
+========================================================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <div>
+            <h2>🔥 Promociones</h2>
+            <p>Disfruta nuestras ofertas especiales</p>
+        </div>
+    </div>
+
+    <div class="promo-grid">
+
+        <div class="promo">
+
+            <h3>Combo del día</h3>
+
+            <p>
+                Plato + bebida a precio especial.
+            </p>
+
+            <div class="emoji">🍛</div>
+
+        </div>
+
+        <div class="promo">
+
+            <h3>Jugos naturales</h3>
+
+            <p>
+                Prepara tu día con nuestros jugos.
+            </p>
+
+            <div class="emoji">🥤</div>
+
+        </div>
+
+        <div class="promo">
+
+            <h3>Delivery</h3>
+
+            <p>
+                Pide desde casa y recibe tu comida.
+            </p>
+
+            <div class="emoji">🛵</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     MENÚ
+========================================================= -->
+
+<section class="section" id="menu">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>🍽️ Nuestro menú</h2>
+            <p>Encuentra tu plato favorito</p>
+        </div>
+
+    </div>
+
+    <!-- BUSCADOR -->
+
+    <div class="search-box">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="🔎 Buscar plato, jugo, pan..."
+            oninput="searchProducts()"
+        >
+
+        <span class="search-icon">🔎</span>
+
+    </div>
+
+    <!-- CATEGORÍAS -->
+
+    <div class="categories">
+
+        <button
+            class="category-btn active"
+            onclick="filterCategory('Todos',this)"
+        >
+            Todos
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="filterCategory('Platos',this)"
+        >
+            🍛 Platos
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="filterCategory('Jugos',this)"
+        >
+            🥤 Jugos
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="filterCategory('Panes',this)"
+        >
+            🥪 Panes
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="filterCategory('Bebidas',this)"
+        >
+            ☕ Bebidas
+        </button>
+
+    </div>
+
+    <br>
+
+    <div
+        class="products-grid"
+        id="productsGrid"
+    ></div>
+
+</section>
+
+<!-- =========================================================
+     COMBOS
+========================================================= -->
+
+<section class="section" id="combos">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>🍱 Combos especiales</h2>
+            <p>Más sabor por menos</p>
+        </div>
+
+    </div>
+
+    <div class="combo-grid">
+
+        <div class="combo">
+
+            <span class="combo-label">
+                MÁS VENDIDO
+            </span>
+
+            <h3>Combo Ollitas</h3>
+
+            <p>
+                Plato de fondo + jugo natural.
+            </p>
+
+            <div class="combo-price">
+                S/ 22.00
+            </div>
+
+            <button
+                class="add-product"
+                onclick="addProduct(
+                    'Combo Ollitas',
+                    22,
+                    'bistec a lo pobre.jpg.jpg'
+                )"
+            >
+                Agregar combo
+            </button>
+
+        </div>
+
+        <div class="combo">
+
+            <span class="combo-label">
+                ⭐ ESPECIAL
+            </span>
+
+            <h3>Combo Desayuno</h3>
+
+            <p>
+                Pan con huevo + café.
+            </p>
+
+            <div class="combo-price">
+                S/ 6.00
+            </div>
+
+            <button
+                class="add-product"
+                onclick="addProduct(
+                    'Combo Desayuno',
+                    6,
+                    'pan con huevo.jpg'
+                )"
+            >
+                Agregar combo
+            </button>
+
+        </div>
+
+        <div class="combo">
+
+            <span class="combo-label">
+                🔥 OFERTA
+            </span>
+
+            <h3>Combo Familiar</h3>
+
+            <p>
+                Plato + jugo + pan.
+            </p>
+
+            <div class="combo-price">
+                S/ 22.00
+            </div>
+
+            <button
+                class="add-product"
+                onclick="addProduct(
+                    'Combo Familiar',
+                    22,
+                    'pollo broaster.jpg'
+                )"
+            >
+                Agregar combo
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     DELIVERY
+========================================================= -->
+
+<section class="section" id="delivery">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>🛵 Delivery y recojo</h2>
+            <p>Elige la opción que prefieras</p>
+        </div>
+
+    </div>
+
+    <div class="delivery-box">
+
+        <div>
+
+            <h3>📍 Zonas de delivery</h3>
+
+            <p>
+                Actualmente realizamos delivery en las siguientes zonas:
+            </p>
+
+            <div class="zone-list" id="publicZoneList">
+                <div class="zone"><span>Ceres Medio</span><strong>S/ 3.00</strong></div>
+            </div>
+
+        </div>
+
+        <div>
+
+            <h3>🛍️ Recojo en local</h3>
+
+            <p>
+                También puedes realizar tu pedido por WhatsApp
+                y recogerlo directamente en nuestro local.
+            </p>
+
+            <br>
+
+            <strong>
+                📍 Av. Metropolitana Lt 36, Ate
+            </strong>
+
+            <br><br>
+
+            <strong>
+                🕐 Lunes a sábado: 8:00 a.m. - 5:00 p.m.
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     TESTIMONIOS
+========================================================= -->
+
+<section class="section" id="testimonios">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>⭐ Lo que dicen nuestros clientes</h2>
+            <p>Gracias por elegir Ollitas Gourmett</p>
+        </div>
+
+    </div>
+
+    <div class="testimonials">
+
+        <div class="testimonial">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "La comida estuvo muy rica y llegó caliente.
+                Definitivamente volveré a pedir."
+            </p>
+
+            <div class="customer">
+                — Cliente de Ate
+            </div>
+
+        </div>
+
+        <div class="testimonial">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Muy buena atención y los platos tienen
+                bastante sabor. Lo recomiendo."
+            </p>
+
+            <div class="customer">
+                — Cliente frecuente
+            </div>
+
+        </div>
+
+        <div class="testimonial">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                "Los jugos y los panes son excelentes.
+                Siempre encuentro algo rico para comer."
+            </p>
+
+            <div class="customer">
+                — Cliente de Vitarte
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     REDES
+========================================================= -->
+
+<section class="section">
+
+    <div class="social-section">
+
+        <h2>📲 Síguenos en nuestras redes</h2>
+
+        <p>
+            Conoce nuestras novedades, promociones y platos.
+        </p>
+
+        <div class="social-buttons">
+
+            <a
+                class="social whatsapp"
+                href="https://wa.me/51968709806"
+                target="_blank"
+            >
+                💬 WhatsApp
+            </a>
+
+            <a
+                class="social facebook"
+                href="#"
+                onclick="socialMessage('Facebook')"
+            >
+                f Facebook
+            </a>
+
+            <a
+                class="social instagram"
+                href="#"
+                onclick="socialMessage('Instagram')"
+            >
+                ◎ Instagram
+            </a>
+
+            <a
+                class="social tiktok"
+                href="#"
+                onclick="socialMessage('TikTok')"
+            >
+                ♪ TikTok
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     CONTACTO
+========================================================= -->
+
+<section class="section" id="contacto">
+
+    <div class="social-section">
+
+        <h2>📞 Contáctanos</h2>
+
+        <p>
+            ¿Tienes alguna consulta? Escríbenos.
+        </p>
+
+        <br>
+
+        <strong>
+            WhatsApp: 968 709 806
+        </strong>
+
+        <br>
+
+        <strong>
+            Teléfono: 462 9401
+        </strong>
+
+        <br><br>
+
+        <strong>
+            📍 Av. Metropolitana Lt 36, Ate
+        </strong>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <h3>🍽️ Ollitas Gourmett</h3>
+
+    <p>
+        Comida casera preparada con cariño ❤️
+    </p>
+
+    <p>
+        © 2026 Ollitas Gourmett - Todos los derechos reservados.
+    </p>
+    <button class="admin-entry" onclick="openAdminLogin()" type="button">Administración</button>
+
+</footer>
+
+<!-- =========================================================
+     BOTÓN WHATSAPP
+========================================================= -->
+
+<a
+    href="https://wa.me/51968709806"
+    target="_blank"
+    class="floating-whatsapp"
+    aria-label="WhatsApp"
+>
+    💬
+</a>
+
+<!-- =========================================================
+     CARRITO
+========================================================= -->
+
+<div
+    class="cart-overlay"
+    id="cartOverlay"
+    onclick="closeCartOutside(event)"
+>
+
+    <div
+        class="cart-panel"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="cart-header">
+
+            <h2>
+                🛒 Tu pedido
+            </h2>
+
+            <button
+                class="close-cart"
+                onclick="closeCart()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <div
+            class="cart-content"
+            id="cartContent"
+        ></div>
+
+        <div class="cart-form">
+
+            <h3>📋 Datos del cliente</h3>
+
+            <div class="form-group">
+
+                <label>
+                    Nombre completo *
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Ej. María López"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Teléfono *
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Ej. 968 709 806"
+                >
+
+            </div>
+
+            <div class="delivery-options">
+
+                <label class="delivery-option active">
+
+                    <input
+                        type="radio"
+                        name="orderType"
+                        value="delivery"
+                        checked
+                        onchange="changeOrderType()"
+                    >
+
+                    🛵 Delivery
+
+                </label>
+
+                <label class="delivery-option">
+
+                    <input
+                        type="radio"
+                        name="orderType"
+                        value="pickup"
+                        onchange="changeOrderType()"
+                    >
+
+                    🛍️ Recojo
+
+                </label>
+
+            </div>
+
+            <div
+                id="deliveryFields"
+            >
+
+                <div class="form-group">
+
+                    <label>
+                        Zona *
+                    </label>
+
+                    <select
+                        id="deliveryZone"
+                        onchange="updateCartTotals()"
+                    >
+
+                        <option value="Ceres Medio">Ceres Medio — S/ 3.00</option>
+                        <option value="Ate Vitarte">,,, —  </option>
+                        <option value="Santa Anita">,,, — S/ </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Dirección *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerAddress"
+                        placeholder="Dirección de entrega"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Observación
+                </label>
+
+                <textarea
+                    id="customerNote"
+                    rows="2"
+                    placeholder="Ej. Sin cebolla..."
+                ></textarea>
+
+            </div>
+
+            <div class="total-box">
+
+                <div class="total-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="subtotal">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+                <div class="total-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="deliveryCost">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+                <div class="total-row total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="total">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <button
+                class="checkout-btn"
+                onclick="showConfirmation()"
+            >
+                📲 Confirmar pedido
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     CONFIRMACIÓN
+========================================================= -->
+
+<div
+    class="confirm-overlay"
+    id="confirmOverlay"
+>
+
+    <div class="confirm-box">
+
+        <h2>
+            ✅ Confirmar pedido
+        </h2>
+
+        <p>
+            Revisa tus datos antes de enviarlos por WhatsApp.
+        </p>
+
+        <div
+            class="confirm-summary"
+            id="confirmSummary"
+        ></div>
+
+        <div class="confirm-buttons">
+
+            <button
+                class="cancel-btn"
+                onclick="closeConfirmation()"
+            >
+                Revisar
+            </button>
+
+            <button
+                class="confirm-send"
+                onclick="sendWhatsApp()"
+            >
+                💬 Enviar pedido
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+
+<!-- PANEL ADMINISTRATIVO -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdminOutside(event)">
+  <div class="admin-panel" onclick="event.stopPropagation()">
+    <div class="admin-head"><h2>⚙️ Administración · Ollitas Gourmett</h2><button class="admin-close" onclick="closeAdmin()" aria-label="Cerrar">×</button></div>
+    <div id="adminLoginView" class="admin-login">
+      <p>Ingresa tu clave para administrar el menú y el delivery.</p>
+      <input type="password" id="adminPin" placeholder="Clave de administración" autocomplete="current-password">
+      <button class="admin-action admin-primary" style="width:100%" onclick="loginAdmin()">Ingresar</button>
+      <p class="admin-note">La clave inicial es 303030. Cámbiala en el código antes de publicar. Esta protección es básica y no reemplaza un acceso seguro con servidor.</p>
+    </div>
+    <div id="adminContent" style="display:none">246810
+      <div class="admin-tabs">
+        <button class="active" onclick="showAdminTab('productsTab',this)">Productos</button>
+        <button onclick="showAdminTab('deliveryTab',this)">Delivery</button>
+      </div>
+      <section class="admin-section active" id="productsTab">
+        <h3 id="productFormTitle">Agregar producto</h3>
+        <form class="admin-form" onsubmit="saveAdminProduct(event)">
+          <input type="hidden" id="editProductIndex" value="">
+          <div><label for="adminProductName">Nombre</label><input id="adminProductName" required maxlength="70"></div>
+          <div><label for="adminProductPrice">Precio (S/)</label><input id="adminProductPrice" type="number" min="0.1" step="0.1" required></div>
+          <div><label for="adminProductCategory">Categoría</label><select id="adminProductCategory"><option>Platos</option><option>Jugos</option><option>Panes</option><option>Bebidas</option></select></div>
+          <div><label for="adminProductImage">Nombre/ruta de imagen</label><input id="adminProductImage" placeholder="foto-plato.jpg" required></div>
+          <div class="wide"><button class="admin-action admin-primary" type="submit">Guardar producto</button> <button class="admin-action" type="button" onclick="resetProductForm()">Limpiar</button></div>
+        </form>
+        <div class="admin-products" id="adminProductList"></div>
+      </section>
+      <section class="admin-section" id="deliveryTab">
+        <h3>Tarifas de delivery</h3>
+        <p class="admin-note">Actualiza las tarifas. Se reflejarán en el carrito y en la sección pública de delivery.</p>
+        <div id="adminZoneInputs"></div>
+        <button class="admin-action admin-primary" onclick="saveDeliveryPrices()">Guardar tarifas</button>
+      </section>
+      <p class="admin-note">Los cambios se guardan en este navegador/dispositivo. Para compartirlos con otros equipos o administrar pedidos desde cualquier lugar, se necesita conectar una base de datos y un servidor.</p>
+      <button class="admin-action" onclick="logoutAdmin()">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* =========================================================
+   CONFIGURACIÓN
+========================================================= */
+
+const WHATSAPP_NUMBER = "51968709806";
+
+const DELIVERY_PRICES = {
+    "Ceres Medio": 3,
+};
+
+/* =========================================================
+   PRODUCTOS
+========================================================= */
+
+const products = [
+
+    {
+        name:"Bistec a lo pobre",
+        price:22,
+        category:"Platos",
+        image:"bistec a lo pobre.jpg.jpg"
+    },
+
+    {
+        name:"Lomo saltado c/carne",
+        price:20,
+        category:"Platos",
+        image:"lomo saltado con carne.jpg"
+    },
+
+    {
+        name:"Saltado de pollo",
+        price:18,
+        category:"Platos",
+        image:"SALTADO-DE-POLLO.png"
+    },
+
+    {
+        name:"Tallarín saltado pollo o carne",
+        price:17,
+        category:"Platos",
+        image:"TALLARIN saltado con pollo con carne.png"
+    },
+
+    {
+        name:"Arroz chaufa",
+        price:14,
+        category:"Platos",
+        image:"arroz chaufa.jpg"
+    },
+
+    {
+        name:"Bistec c/papas fritas + ensalada",
+        price:18,
+        category:"Platos",
+        image:"bistec con papas fritas mas ensalada.jpg"
+    },
+
+    {
+        name:"Filete de pollo c/papas fritas",
+        price:16,
+        category:"Platos",
+        image:"filete de pollo con papas fritas.jpg"
+    },
+
+    {
+        name:"Milanesa de pollo c/papas fritas",
+        price:16,
+        category:"Platos",
+        image:"milanesa de pollo con papas fritas.jpg"
+    },
+
+    {
+        name:"Tortilla de verdura",
+        price:12,
+        category:"Platos",
+        image:"tortilla de verdura.jpg"
+    },
+
+    {
+        name:"Pollo broaster",
+        price:16,
+        category:"Platos",
+        image:"pollo broaster.jpg"
+    },
+
+    {
+        name:"Salchipapas",
+        price:8,
+        category:"Platos",
+        image:"salchipapas.jpg"
+    },
+
+    {
+        name:"Sopa de dieta de pollo",
+        price:12,
+        category:"Platos",
+        image:"sopa dieta de pollo.jpg"
+    },
+
+    {
+        name:"Jugo de papaya",
+        price:6,
+        category:"Jugos",
+        image:"jugo de papaya.avif"
+    },
+
+    {
+        name:"Jugo de piña",
+        price:6,
+        category:"Jugos",
+        image:"jugo de piña.png"
+    },
+
+    {
+        name:"Jugo de melón",
+        price:6,
+        category:"Jugos",
+        image:"jugo de melon.png"
+    },
+
+    {
+        name:"Jugo de naranja",
+        price:6,
+        category:"Jugos",
+        image:"jugo de naranja.png"
+    },
+
+    {
+        name:"Jugo de lúcuma",
+        price:7,
+        category:"Jugos",
+        image:"jugo de lucuma.webp"
+    },
+
+    {
+        name:"Jugo especial",
+        price:7,
+        category:"Jugos",
+        image:"jugo especial.png"
+    },
+
+    {
+        name:"Jugo surtido",
+        price:6,
+        category:"Jugos",
+        image:"jugo surtido.jpg"
+    },
+
+    {
+        name:"Jugo de plátano con leche",
+        price:6,
+        category:"Jugos",
+        image:"jugo de platano con leche.avif"
+    },
+
+    {
+        name:"Pan con filete de pollo",
+        price:5,
+        category:"Panes",
+        image:"pan con filete de pollo.webp"
+    },
+
+    {
+        name:"Pan con lomito",
+        price:5,
+        category:"Panes",
+        image:"pan con lomito.jpg"
+    },
+
+    {
+        name:"Pan con chorizo",
+        price:4,
+        category:"Panes",
+        image:"pan con chorizo.webp"
+    },
+
+    {
+        name:"Pan con hot dog",
+        price:2,
+        category:"Panes",
+        image:"pan con hot dog.png"
+    },
+
+    {
+        name:"Pan con queso",
+        price:2.5,
+        category:"Panes",
+        image:"pan con queso.webp"
+    },
+
+    {
+        name:"Pan con huevo",
+        price:2,
+        category:"Panes",
+        image:"pan con huevo.jpg"
+    },
+
+    {
+        name:"Pan con palta",
+        price:2,
+        category:"Panes",
+        image:"pan con palta.jpg"
+    },
+
+    {
+        name:"Anís",
+        price:1.5,
+        category:"Bebidas",
+        image:"anís 02.avif"
+    },
+
+    {
+        name:"Manzanilla",
+        price:2,
+        category:"Bebidas",
+        image:"manzanilla.jpg"
+    },
+
+    {
+        name:"Café",
+        price:2.5,
+        category:"Bebidas",
+        image:"cafe.jpg"
+    },
+
+    {
+        name:"Café con leche",
+        price:3.5,
+        category:"Bebidas",
+        image:"cafe con leche.avif"
+    },
+
+    {
+        name:"Milo con leche",
+        price:3,
+        category:"Bebidas",
+        image:"milo con leche.avif"
+    },
+
+    {
+        name:"Milo",
+        price:2,
+        category:"Bebidas",
+        image:"milo.jpg"
+    }
+
+];
+
+/* =========================================================
+   VARIABLES Y ALMACENAMIENTO
+========================================================= */
+
+let cart = [];
+let currentCategory = "Todos";
+const ADMIN_PIN = "246810"; // Cambiar antes de publicar
+let adminAuthenticated = false;
+
+function saveCart(){
+    localStorage.setItem("ollitas_cart", JSON.stringify(cart));
+}
+
+function loadCart(){
+    try{
+        const saved = JSON.parse(localStorage.getItem("ollitas_cart") || "[]");
+        cart = Array.isArray(saved) ? saved.filter(item => item && typeof item.name === "string" && Number(item.price) >= 0 && Number(item.quantity) > 0) : [];
+    }catch(error){ cart = []; }
+}
+
+function loadProducts(){
+    try{
+        const saved = JSON.parse(localStorage.getItem("ollitas_products") || "null");
+        if(Array.isArray(saved) && saved.length){
+            products.splice(0, products.length, ...saved.filter(validProduct));
+        }
+    }catch(error){ console.warn("No se pudieron cargar los productos guardados", error); }
+}
+
+function validProduct(p){
+    return p && typeof p.name === "string" && p.name.trim() && Number.isFinite(Number(p.price)) && Number(p.price) > 0 && ["Platos","Jugos","Panes","Bebidas"].includes(p.category) && typeof p.image === "string";
+}
+
+function saveProducts(){
+    localStorage.setItem("ollitas_products", JSON.stringify(products));
+}
+
+function money(value){ return "S/ " + Number(value || 0).toFixed(2); }
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
+/* =========================================================
+   MOSTRAR PRODUCTOS
+========================================================= */
+function renderProducts(list = products){
+    const grid = document.getElementById("productsGrid");
+    grid.innerHTML = "";
+    const available = list.filter(product => product.available !== false);
+    if(available.length === 0){
+        grid.innerHTML = '<div class="no-products">😔 No encontramos productos disponibles.</div>';
+        return;
+    }
+    available.forEach(product => {
+        const index = products.indexOf(product);
+        const card = document.createElement("article");
+        card.className = "product";
+        const image = escapeHTML(product.image);
+        const name = escapeHTML(product.name);
+        card.innerHTML = `
+          <div class="product-image"><img src="${image}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Ollitas+Gourmett'">
+          ${Number(product.price) <= 7 ? '<span class="product-tag">🔥 POPULAR</span>' : ''}</div>
+          <div class="product-body"><h3>${name}</h3><div class="product-price">${money(product.price)}</div>
+          <button class="add-product" type="button" onclick="addProductByIndex(${index})">🛒 Agregar</button></div>`;
+        grid.appendChild(card);
+    });
+}
+
+function addProductByIndex(index){
+    const product = products[index];
+    if(!product || product.available === false){ showToast("Producto no disponible"); return; }
+    addProduct(product.name, Number(product.price), product.image);
+}
+
+/* =========================================================
+   BUSCADOR
+========================================================= */
+
+function searchProducts(){
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let filtered = products;
+
+    if(currentCategory !== "Todos"){
+
+        filtered =
+            filtered.filter(
+                product =>
+                product.category === currentCategory
+            );
+
+    }
+
+    if(search){
+
+        filtered =
+            filtered.filter(product =>
+                product.name
+                .toLowerCase()
+                .includes(search)
+            );
+
+    }
+
+    renderProducts(filtered);
+
+}
+
+/* =========================================================
+   CATEGORÍAS
+========================================================= */
+
+function filterCategory(category, button){
+
+    currentCategory = category;
+
+    document
+        .querySelectorAll(".category-btn")
+        .forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+    button.classList.add("active");
+
+    searchProducts();
+
+}
+
+/* =========================================================
+   AGREGAR PRODUCTO
+========================================================= */
+
+function addProduct(name, price, image){
+
+    if(!name || !Number.isFinite(Number(price)) || Number(price) <= 0){ showToast("No se pudo agregar el producto"); return; }
+
+    const existing =
+        cart.find(item =>
+            item.name === name
+        );
+
+    if(existing){
+
+        existing.quantity++;
+
+    }else{
+
+        cart.push({
+
+            name:name,
+            price:Number(price),
+            image:image,
+            quantity:1
+
+        });
+
+    }
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+    showToast(
+        "✅ " + name + " agregado"
+    );
+
+}
+
+/* =========================================================
+   CONTADOR
+========================================================= */
+
+function updateCartCount(){
+
+    const total =
+        cart.reduce(
+            (sum,item) =>
+            sum + item.quantity,
+            0
+        );
+
+    document
+        .getElementById("cartCount")
+        .textContent = total;
+
+}
+
+/* =========================================================
+   ABRIR CARRITO
+========================================================= */
+
+function openCart(){
+
+    document
+        .getElementById("cartOverlay")
+        .classList.add("active");
+
+    renderCart();
+
+    document.body.style.overflow = "hidden";
+
+}
+
+/* =========================================================
+   CERRAR CARRITO
+========================================================= */
+
+function closeCart(){
+
+    document
+        .getElementById("cartOverlay")
+        .classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+/* =========================================================
+   CERRAR AL HACER CLICK FUERA
+========================================================= */
+
+function closeCartOutside(event){
+
+    if(
+        event.target.id ===
+        "cartOverlay"
+    ){
+
+        closeCart();
+
+    }
+
+}
+
+/* =========================================================
+   RENDER CARRITO
+========================================================= */
+
+function renderCart(){
+
+    const content =
+        document.getElementById("cartContent");
+
+    if(cart.length === 0){
+
+        content.innerHTML = `
+
+            <div class="empty-cart">
+
+                <div>🛒</div>
+
+                <h3>
+                    Tu carrito está vacío
+                </h3>
+
+                <p>
+                    Agrega algunos productos
+                    deliciosos.
+                </p>
+
+            </div>
+
+        `;
+
+        updateCartTotals();
+
+        return;
+
+    }
+
+    content.innerHTML = "";
+
+    cart.forEach((item,index) => {
+
+        const div =
+            document.createElement("div");
+
+        div.className = "cart-product";
+
+        div.innerHTML = `
+
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="this.src='https://placehold.co/200x150?text=Producto'"
+            >
+
+            <div class="cart-product-info">
+
+                <div class="cart-product-name">
+                    ${item.name}
+                </div>
+
+                <div class="cart-product-price">
+                    ${money(item.price)}
+                </div>
+
+                <div class="qty">
+
+                    <button
+                        onclick="changeQuantity(${index},-1)"
+                    >
+                        −
+                    </button>
+
+                    <strong>
+                        ${item.quantity}
+                    </strong>
+
+                    <button
+                        onclick="changeQuantity(${index},1)"
+                    >
+                        +
+                    </button>
+
+                    <button
+                        class="remove"
+                        onclick="removeProduct(${index})"
+                    >
+                        🗑️
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        content.appendChild(div);
+
+    });
+
+    updateCartTotals();
+
+}
+
+/* =========================================================
+   CAMBIAR CANTIDAD
+========================================================= */
+
+function changeQuantity(index,change){
+
+    cart[index].quantity += change;
+
+    if(cart[index].quantity <= 0){
+
+        cart.splice(index,1);
+
+    }
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+}
+
+/* =========================================================
+   ELIMINAR PRODUCTO
+========================================================= */
+
+function removeProduct(index){
+
+    cart.splice(index,1);
+
+    saveCart();
+
+    updateCartCount();
+
+    renderCart();
+
+    showToast(
+        "Producto eliminado"
+    );
+
+}
+
+/* =========================================================
+   ADMINISTRACIÓN LOCAL
+========================================================= */
+function openAdminLogin(){
+    document.getElementById("adminOverlay").classList.add("active");
+    document.getElementById("adminPin").value = "";
+    document.getElementById("adminLoginView").style.display = adminAuthenticated ? "none" : "block";
+    document.getElementById("adminContent").style.display = adminAuthenticated ? "block" : "none";
+    if(adminAuthenticated) renderAdmin();
+}
+function closeAdmin(){ document.getElementById("adminOverlay").classList.remove("active"); }
+function closeAdminOutside(event){ if(event.target.id === "adminOverlay") closeAdmin(); }
+function loginAdmin(){
+    if(document.getElementById("adminPin").value !== ADMIN_PIN){ alert("Clave incorrecta."); return; }
+    adminAuthenticated = true;
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminContent").style.display = "block";
+    renderAdmin();
+}
+function logoutAdmin(){ adminAuthenticated = false; closeAdmin(); }
+function showAdminTab(id,button){
+    document.querySelectorAll(".admin-section").forEach(el=>el.classList.remove("active"));
+    document.querySelectorAll(".admin-tabs button").forEach(el=>el.classList.remove("active"));
+    document.getElementById(id).classList.add("active"); button.classList.add("active");
+}
+function renderAdmin(){ renderAdminProducts(); renderAdminZones(); }
+function renderAdminProducts(){
+    const list = document.getElementById("adminProductList"); list.innerHTML = "";
+    products.forEach((p,i)=>{
+        const row=document.createElement("div"); row.className="admin-product-row";
+        const info=document.createElement("div");
+        info.innerHTML=`<strong>${escapeHTML(p.name)}</strong><small>${escapeHTML(p.category)} · ${money(p.price)} · ${p.available===false?"Agotado":"Disponible"}</small>`;
+        const actions=document.createElement("div"); actions.className="admin-product-actions";
+        actions.innerHTML=`<button type="button" onclick="editAdminProduct(${i})">Editar</button><button type="button" onclick="toggleProductAvailability(${i})">${p.available===false?"Activar":"Agotar"}</button><button type="button" onclick="deleteAdminProduct(${i})">Eliminar</button>`;
+        row.append(info,actions); list.appendChild(row);
+    });
+}
+function saveAdminProduct(event){
+    event.preventDefault();
+    const product={name:document.getElementById("adminProductName").value.trim(),price:Number(document.getElementById("adminProductPrice").value),category:document.getElementById("adminProductCategory").value,image:document.getElementById("adminProductImage").value.trim(),available:true};
+    if(!validProduct(product)){ alert("Revisa el nombre, precio, categoría e imagen."); return; }
+    const index=document.getElementById("editProductIndex").value;
+    if(index === "") products.push(product); else { product.available=products[Number(index)]?.available !== false; products[Number(index)]=product; }
+    saveProducts(); resetProductForm(); renderAdminProducts(); refreshProductView(); showToast("Producto guardado correctamente");
+}
+function editAdminProduct(index){
+    const p=products[index]; if(!p) return;
+    document.getElementById("editProductIndex").value=index;
+    document.getElementById("adminProductName").value=p.name;
+    document.getElementById("adminProductPrice").value=p.price;
+    document.getElementById("adminProductCategory").value=p.category;
+    document.getElementById("adminProductImage").value=p.image;
+    document.getElementById("productFormTitle").textContent="Editar producto";
+    document.getElementById("productsTab").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function resetProductForm(){
+    document.getElementById("editProductIndex").value="";
+    document.getElementById("adminProductName").value="";
+    document.getElementById("adminProductPrice").value="";
+    document.getElementById("adminProductCategory").value="Platos";
+    document.getElementById("adminProductImage").value="";
+    document.getElementById("productFormTitle").textContent="Agregar producto";
+}
+function toggleProductAvailability(index){ products[index].available=products[index].available===false; saveProducts(); renderAdminProducts(); refreshProductView(); }
+function deleteAdminProduct(index){
+    if(!confirm("¿Seguro que deseas eliminar este producto?")) return;
+    products.splice(index,1); saveProducts(); renderAdminProducts(); refreshProductView();
+}
+function refreshProductView(){ searchProducts(); }
+function renderAdminZones(){
+    const box=document.getElementById("adminZoneInputs"); box.innerHTML="";
+    Object.entries(DELIVERY_PRICES).forEach(([zone,price])=>{
+        const row=document.createElement("div"); row.className="admin-zone-row";
+        const label=document.createElement("label"); label.textContent=zone;
+        const input=document.createElement("input"); input.type="number"; input.min="0"; input.step="0.5"; input.value=price; input.dataset.zone=zone;
+        row.append(label,input); box.append(row);
+    });
+}
+function saveDeliveryPrices(){
+    document.querySelectorAll("#adminZoneInputs input").forEach(input=>{ const n=Number(input.value); if(Number.isFinite(n)&&n>=0) DELIVERY_PRICES[input.dataset.zone]=n; });
+    localStorage.setItem("ollitas_delivery_prices",JSON.stringify(DELIVERY_PRICES));
+    updateDeliveryUI(); updateCartTotals(); showToast("Tarifas actualizadas");
+}
+function loadDeliveryPrices(){
+    try{ const saved=JSON.parse(localStorage.getItem("ollitas_delivery_prices")||"null"); if(saved&&typeof saved==="object") Object.keys(DELIVERY_PRICES).forEach(k=>{if(Number.isFinite(Number(saved[k]))&&Number(saved[k])>=0) DELIVERY_PRICES[k]=Number(saved[k]);}); }catch(e){}
+}
+function updateDeliveryUI(){
+    const select=document.getElementById("deliveryZone"); const current=select.value;
+    select.innerHTML="";
+    Object.entries(DELIVERY_PRICES).forEach(([zone,price])=>{const opt=document.createElement("option");opt.value=zone;opt.textContent=`${zone} — ${money(price)}`;select.appendChild(opt);});
+    if(DELIVERY_PRICES[current]!==undefined) select.value=current;
+    const list=document.getElementById("publicZoneList");
+    if(list){
+        list.innerHTML="";
+        Object.entries(DELIVERY_PRICES).forEach(([zone,price])=>{const row=document.createElement("div");row.className="zone";const a=document.createElement("span");a.textContent=zone;const b=document.createElement("strong");b.textContent=money(price);row.append(a,b);list.appendChild(row);});
+    }
+}
+
+/* =========================================================
+   TIPO DE PEDIDO
+========================================================= */
+
+function changeOrderType(){
+
+    const type =
+        document.querySelector(
+            'input[name="orderType"]:checked'
+        ).value;
+
+    const fields =
+        document.getElementById(
+            "deliveryFields"
+        );
+
+    const options =
+        document.querySelectorAll(
+            ".delivery-option"
+        );
+
+    options.forEach(option => {
+
+        option.classList.remove("active");
+
+    });
+
+    document
+        .querySelector(
+            'input[name="orderType"]:checked'
+        )
+        .parentElement
+        .classList.add("active");
+
+    if(type === "delivery"){
+
+        fields.style.display = "block";
+
+    }else{
+
+        fields.style.display = "none";
+
+    }
+
+    updateCartTotals();
+
+}
+
+/* =========================================================
+   CALCULAR SUBTOTAL
+========================================================= */
+
+function getSubtotal(){
+
+    return cart.reduce(
+        (sum,item) =>
+        sum + item.price * item.quantity,
+        0
+    );
+
+}
+
+/* =========================================================
+   COSTO DELIVERY
+========================================================= */
+
+function getDeliveryCost(){
+
+    const type =
+        document.querySelector(
+            'input[name="orderType"]:checked'
+        )?.value;
+
+    if(type !== "delivery"){
+
+        return 0;
+
+    }
+
+    const zone =
+        document.getElementById(
+            "deliveryZone"
+        ).value;
+
+    return DELIVERY_PRICES[zone] || 0;
+
+}
+
+/* =========================================================
+   ACTUALIZAR TOTALES
+========================================================= */
+
+function updateCartTotals(){
+
+    const subtotal =
+        getSubtotal();
+
+    const delivery =
+        getDeliveryCost();
+
+    const total =
+        subtotal + delivery;
+
+    document
+        .getElementById("subtotal")
+        .textContent =
+        money(subtotal);
+
+    document
+        .getElementById("deliveryCost")
+        .textContent =
+        money(delivery);
+
+    document
+        .getElementById("total")
+        .textContent =
+        money(total);
+
+}
+
+/* =========================================================
+   CONFIRMAR PEDIDO
+========================================================= */
+
+function showConfirmation(){
+
+    if(cart.length === 0){
+
+        showToast(
+            "🛒 Agrega productos primero"
+        );
+
+        return;
+
+    }
+
+    const name =
+        document
+        .getElementById("customerName")
+        .value.trim();
+
+    const phone =
+        document
+        .getElementById("customerPhone")
+        .value.trim();
+
+    const type =
+        document.querySelector(
+            'input[name="orderType"]:checked'
+        ).value;
+
+    if(!name){
+
+        alert(
+            "Por favor ingresa tu nombre."
+        );
+
+        document
+            .getElementById("customerName")
+            .focus();
+
+        return;
+
+    }
+
+    if(!phone){
+
+        alert(
+            "Por favor ingresa tu teléfono."
+        );
+
+        document
+            .getElementById("customerPhone")
+            .focus();
+
+        return;
+
+    }
+
+    const normalizedPhone = phone.replace(/\D/g, "");
+    if(normalizedPhone.length < 9 || normalizedPhone.length > 15){
+        alert("Ingresa un número de teléfono válido.");
+        document.getElementById("customerPhone").focus();
+        return;
+    }
+
+    let address = "";
+
+    let zone = "";
+
+    if(type === "delivery"){
+
+        zone =
+            document
+            .getElementById("deliveryZone")
+            .value;
+
+        address =
+            document
+            .getElementById("customerAddress")
+            .value.trim();
+
+        if(!Object.prototype.hasOwnProperty.call(DELIVERY_PRICES, zone)){
+            alert("Selecciona una zona de delivery válida.");
+            return;
+        }
+
+        if(!address){
+
+            alert(
+                "Por favor ingresa la dirección de entrega."
+            );
+
+            document
+                .getElementById("customerAddress")
+                .focus();
+
+            return;
+
+        }
+
+    }
+
+    const note =
+        document
+        .getElementById("customerNote")
+        .value.trim();
+
+    const subtotal =
+        getSubtotal();
+
+    const delivery =
+        getDeliveryCost();
+
+    const total =
+        subtotal + delivery;
+
+    let html = `
+
+        <strong>👤 Cliente:</strong>
+        ${escapeHTML(name)}
+        <br>
+
+        <strong>📞 Teléfono:</strong>
+        ${escapeHTML(phone)}
+        <br>
+
+        <strong>📦 Pedido:</strong>
+        ${type === "delivery"
+            ? "Delivery"
+            : "Recojo en local"
+        }
+
+        <hr>
+
+    `;
+
+    cart.forEach(item => {
+
+        html += `
+
+            ${escapeHTML(item.name)}
+            x${item.quantity}
+            —
+            ${money(
+                item.price *
+                item.quantity
+            )}
+
+            <br>
+
+        `;
+
+    });
+
+    html += `
+
+        <hr>
+
+        Subtotal:
+        <strong>
+            ${money(subtotal)}
+        </strong>
+
+        <br>
+
+        Delivery:
+        <strong>
+            ${money(delivery)}
+        </strong>
+
+        <br>
+
+        <strong>
+            TOTAL:
+            ${money(total)}
+        </strong>
+
+    `;
+
+    if(type === "delivery"){
+
+        html += `
+
+            <hr>
+
+            📍 Zona:
+            ${escapeHTML(zone)}
+
+            <br>
+
+            🏠 Dirección:
+            ${escapeHTML(address)}
+
+        `;
+
+    }
+
+    if(note){
+
+        html += `
+
+            <br><br>
+
+            💬 Observación:
+            ${escapeHTML(note)}
+
+        `;
+
+    }
+
+    document
+        .getElementById("confirmSummary")
+        .innerHTML = html;
+
+    document
+        .getElementById("confirmOverlay")
+        .classList.add("active");
+
+}
+
+/* =========================================================
+   CERRAR CONFIRMACIÓN
+========================================================= */
+
+function closeConfirmation(){
+
+    document
+        .getElementById("confirmOverlay")
+        .classList.remove("active");
+
+}
+
+/* =========================================================
+   ENVIAR WHATSAPP
+========================================================= */
+
+function sendWhatsApp(){
+
+    if(cart.length === 0){
+
+        alert(
+            "El carrito está vacío."
+        );
+
+        return;
+
+    }
+
+    const name =
+        document
+        .getElementById("customerName")
+        .value.trim();
+
+    const phone =
+        document
+        .getElementById("customerPhone")
+        .value.trim();
+
+    const type =
+        document.querySelector(
+            'input[name="orderType"]:checked'
+        ).value;
+
+    const zone =
+        type === "delivery"
+        ?
+        document
+        .getElementById("deliveryZone")
+        .value
+        :
+        "";
+
+    const address =
+        type === "delivery"
+        ?
+        document
+        .getElementById("customerAddress")
+        .value.trim()
+        :
+        "";
+
+    const note =
+        document
+        .getElementById("customerNote")
+        .value.trim();
+
+    const subtotal =
+        getSubtotal();
+
+    const delivery =
+        getDeliveryCost();
+
+    const total =
+        subtotal + delivery;
+
+    let message =
+`🍽️ *NUEVO PEDIDO - OLLITAS GOURMETT*
+
+👤 *Cliente:* ${name}
+📞 *Teléfono:* ${phone}
+
+📦 *Tipo:* ${
+    type === "delivery"
+    ? "Delivery 🛵"
+    : "Recojo en local 🛍️"
+}
+
+`;
+
+    if(type === "delivery"){
+
+        message +=
+`📍 *Zona:* ${zone}
+🏠 *Dirección:* ${address}
+
+`;
+
+    }
+
+    message +=
+`🛒 *PEDIDO:*
+
+`;
+
+    cart.forEach(item => {
+
+        message +=
+`• ${item.name}
+  Cantidad: ${item.quantity}
+  Precio: ${money(
+      item.price *
+      item.quantity
+  )}
+
+`;
+
+    });
+
+    message +=
+`💰 *Subtotal:* ${money(subtotal)}
+🛵 *Delivery:* ${money(delivery)}
+💵 *TOTAL:* ${money(total)}
+
+`;
+
+    if(note){
+
+        message +=
+`💬 *Observación:*
+${note}
+
+`;
+
+    }
+
+    message +=
+`🙏 Gracias por elegir Ollitas Gourmett.`;
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    closeConfirmation();
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+/* =========================================================
+   MENU CELULAR
+========================================================= */
+
+function toggleMenu(){
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+/* Cerrar menú al seleccionar enlace */
+
+document
+    .querySelectorAll(".nav-links a")
+    .forEach(link => {
+
+        link.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .getElementById("navLinks")
+                    .classList.remove("active");
+
+            }
+        );
+
+    });
+
+/* =========================================================
+   SCROLL AL MENÚ
+========================================================= */
+
+function scrollToMenu(){
+
+    document
+        .getElementById("menu")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        },2000);
+
+}
+
+/* =========================================================
+   REDES
+========================================================= */
+
+function socialMessage(network){
+    alert("Falta configurar el enlace oficial de " + network + ". Agrégalo cuando tengas la dirección de tu perfil.");
+}
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        loadCart();
+
+        loadProducts();
+
+        loadDeliveryPrices();
+
+        updateDeliveryUI();
+
+        renderProducts();
+
+        updateCartCount();
+
+        renderCart();
+
+        changeOrderType();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
